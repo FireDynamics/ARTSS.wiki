@@ -1,4 +1,4 @@
-# Code Development and Testing
+## Code Development and Testing
 For code development, fork the git repository.
 After successful implementation and testing, file a pull request on git. Developments
 and testing thereof can be easily added to the existing code as described as follows. 
@@ -47,7 +47,7 @@ with the script ```verify.py```
 2. If an analytical solution is available, check the absolute and root mean square
 errors in the terminal output
 
-# Filing new Issues
+## Filing new Issues
 In case you find bugs or request new features, use templates introduced in [Issues](https://github.com/FireDynamics/ARTSS/issues).
 
 ___
