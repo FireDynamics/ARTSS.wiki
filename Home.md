@@ -10,8 +10,8 @@ ARTSS is based on JuROr, which was originally developed within the [ORPHEUS](htt
 Consult the following pages for details on:
 * [Code Structure]
 * [How to compile](https://github.com/FireDynamics/ARTSS/wiki/How-to-compile)
-* [How to develop and test]
-* [How to construct an input XML file]
+* [How to develop and test](https://github.com/FireDynamics/ARTSS/wiki/How-to-develop-and-test)
+* [How to construct an input XML file](https://github.com/FireDynamics/ARTSS/wiki/How-to-construct-an-input-XML-file)
 
 Please read the [Restrictions] to learn about ARTSS's open issues and limitations.
 
