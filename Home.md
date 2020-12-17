@@ -14,6 +14,6 @@ Consult the following pages for details on:
 * [How to construct an input XML file](https://github.com/FireDynamics/ARTSS/wiki/How-to-construct-an-input-XML-file)
 * [How to run](https://github.com/FireDynamics/ARTSS/wiki/How-to-construct-an-input-XML-file)
 
-Please read the [Restrictions] to learn about ARTSS's open issues and limitations.
+Please read the [Issues](https://github.com/FireDynamics/ARTSS/issues) to learn about ARTSS's open issues and limitations.
 
 In case you would like to contribute, please read the [Contributions](https://github.com/FireDynamics/ARTSS/blob/master/CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull request to us.
