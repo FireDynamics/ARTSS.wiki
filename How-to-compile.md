@@ -11,7 +11,7 @@ Detailed requirements are listed in the table below (general requirements for se
 | General  | Version control system (optional)                   | git      |   >= 2.0      |
 |          | Build processor using a compiler-independent method | CMake    |   >= 2.8      |
 |          | Compiler fully supporting C++-17 (gcc or clang)     | gcc      |   >= 7.0      |
-|          | Visualization of output                             | vtk      |   >= 5.8      |
+|          | Visualisation of output                             | vtk      |   >= 5.8      |
 |          | Testing for consistency of output while developing  | Python   |   >= 3.6      |
 | Specific | Compiler fully supporting C++-17 and OpenACC        | PGI      |   >= 19.10    |
 
@@ -19,18 +19,14 @@ Detailed requirements are listed in the table below (general requirements for se
 ### Compiling the Code
 Once the code has been checked out and all required software has been installed, ARTSS
 can be built from the terminal by first running cmake to configure the build, then
-running make. The steps are summarized below.  
-
-# 1. Clone
+running make. The steps are summarised below.  
 ```
+# 1. Clone
 git clone https://github.com/FireDynamics/ARTSS.git
 cd ARTSS
-```
 
-if you already have a local copy of ARTSS and are missing spdlog do a recursive submodul init.
-```
+# if you already have a local copy of ARTSS and are missing spdlog do a recursive submodul init.
 git submodule update --init --recursive
-```
 
 # 2. Make and enter a folder for compiling the code
 mkdir build
@@ -54,10 +50,10 @@ benchmarking and producing with ARTSS. To compile in debug mode with ```-g -O0``
 flags and warnings, use the ```CMAKE_BUILD_TYPE``` CMake parameter. Further, CMake
 uses the compiler which is set by the environment variables ```CC``` and ```CXX```. Check
 with ```cc --version``` or ```c++ --version```. To change these, use the CMake parameters
-```CMAKE_C_COMPILER``` and ```CMAKE_CXX_COMPILER```. These options are summarized below.
+```CMAKE_C_COMPILER``` and ```CMAKE_CXX_COMPILER```. These options are summarised below.
 
 ```
-# In 4. Use CMake parameters to configure the build
+In 4. Use CMake parameters to configure the build
 cmake \
          -DCMAKE_BUILD_TYPE={Release,Debug} \
          -DCMAKE_C_COMPILER={gcc,clang,pgcc} \
@@ -79,10 +75,10 @@ each executable has a different purpose described in the table below.
 |---------------------- | --------------------------------------------------- | -------- | 
 | **Production**                     | CPU - serial    | ```artss_serial```| 
 |  - with terminal/ data output,     | CPU - multicore | ```artss_multicore_cpu```   |
-|  - visualization and analysis      | GPU             | ```artss_gpu```     |
+|  - visualisation and analysis      | GPU             | ```artss_gpu```     |
 | **Benchmarking**                   | CPU - serial    | ```artss_serial_benchmarking```   |
-|  - without output or visualization |CPU - multicore  | ```artss_multicore_cpu_benchmarking```     | 
-|  - without analysis,               | GPU             | ```artss_gpu_benchmarking```| 
+|  - without output or visualisation |CPU - multicore  | ```artss_multicore_cpu_benchmarking```     | 
+|  - without analysis               | GPU             | ```artss_gpu_benchmarking```| 
 
 ## Using a Script to Compile
 There also exists a ```compile.sh``` script to compile ARTSS (in the repository home folder). Thereby, only the repository needs to be cloned, and all other steps (including creation of the
@@ -105,8 +101,8 @@ lines of the source files as below.
 Here, it is important
 to check the information in cases of new parallelisations or optimisations with
 OpenACC. Using the PGI OpenACC compiler, results such as
-```Complex loop carried dependence of ... -> prevents parallelization``` or
-```Loop carried backward dependence of ... -> prevents vectorization```
+```Complex loop carried dependence of ... -> prevents parallelisation``` or
+```Loop carried backward dependence of ... -> prevents vectorisation```
 indicate false usage of the kernel or parallel loop pragmas, whereas
 ```upper bound for dimension 0 of array ’...’ is unknown```
 shows missing pointer size information in a data pragma.
@@ -115,7 +111,7 @@ After compilation during running a simulation, there can still occur errors such
 ```FATAL ERROR: variable in data clause is partially present on device```.
 This indicates that a pointer used by the GPU is not present and was not send
 to the GPU via enter data. In order to gain more detailed insights into the data
-movements or accelerator kernel launches, profiling tools can be utilized or additional
+movements or accelerator kernel launches, profiling tools can be utilised or additional
 verbose output while running the executable can be requested (by the PGI compiler)
 by setting the environment variable ```PGI_ACC_NOTIFY=3``` before executing a program.
 ```PGI_ACC_NOTIFY=1``` will only print kernel launches, and ```PGI_ACC_NOTIFY=2``` will only print upload and download lines.
