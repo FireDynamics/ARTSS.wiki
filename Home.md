@@ -15,4 +15,4 @@ Consult the following pages for details on:
 
 Please read the [Restrictions] to learn about ARTSS's open issues and limitations.
 
-In case you would like to contribute, please read the [Contributions] for details on our code of conduct and the process for submitting pull request to us.
+In case you would like to contribute, please read the [Contributions](https://github.com/FireDynamics/ARTSS/blob/master/CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull request to us.
