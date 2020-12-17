@@ -47,78 +47,74 @@ An example XML file for solving the Navier-Stokes and energy equation with an LE
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <ARTSS>
-	<physical_parameters>
-		<t_end> 300. </t_end>       <!-- simulation end time -->
-		<dt> 0.01 </dt>             <!-- time stepping -->
-		<nu> 2.44139e-05 </nu>      <!-- kinematic viscosity -->
-		<beta> 3.28e-3 </beta>      <!-- thermal expansion -->
-		<g> -9.81 </g>              <!-- gravitation -->
-		<kappa> 3.31e-5 </kappa>    <!-- thermal diffusion -->
-	</physical_parameters>
-    
-	<solver description = "NSTempTurbSolver" > 
-			<advection type = "SemiLagrangian" field = "u,v,w">
-			</advection>
-			<diffusion type = "Jacobi" field = "u,v,w">
-				<max_iter> 100 </max_iter>
-				<tol_res> 1e-07 </tol_res>
-				<w> 1 </w>
-			</diffusion>
-			<turbulence type = "ConstSmagorinsky">
-				<Cs> 0.2 </Cs>
-			</turbulence>
-			<source type = "ExplicitEuler" force_fct = "Buoyancy" dir = "y">
-			</source>
-			<pressure type = "VCycleMG" field = "p">
-				<n_level> 6 </n_level>
-				<n_cycle> 2 </n_cycle>
-				<max_cycle> 4 </max_cycle>
-				<tol_res> 1e-07 </tol_res>
-				<diffusion type = "Jacobi" field = "p">
-					<n_relax> 4 </n_relax>
-					<max_solve> 100 </max_solve>
-					<tol_res> 1e-07 </tol_res>
-					<w> 0.6666666667 </w>
-				</diffusion>
-			</pressure>
-			<temperature>
-				<advection type = "SemiLagrangian" field = "T">
-				</advection>
-				<diffusion type = "Jacobi" field = "T">
-					<max_iter> 100 </max_iter>
-					<tol_res> 1e-07 </tol_res>
-					<w> 1 </w>
-				</diffusion>
-				<turbulence include = "Yes">
-					<Pr_T> 0.9 </Pr_T>
-				</turbulence>
-				<source type = "ExplicitEuler" temp_fct = "Zero" dissipation = "No">
-				</source>
-			</temperature>
-			<solution available = "No">
-			</solution>
-	</solver>
+  <physical_parameters>
+    <t_end> 300. </t_end>       <!-- simulation end time -->
+    <dt> 0.01 </dt>             <!-- time stepping -->
+    <nu> 2.44139e-05 </nu>      <!-- kinematic viscosity -->
+    <beta> 3.28e-3 </beta>      <!-- thermal expansion -->
+    <g> -9.81 </g>              <!-- gravitation -->
+    <kappa> 3.31e-5 </kappa>    <!-- thermal diffusion -->
+    </physical_parameters>
 
-	<domain_parameters>
-		<X1> -0.3675 </X1>  <!-- physical domain -->
-		<X2> 0.3675 </X2>   <!-- defined by opposing corners -->
-		<Y1> -0.06 </Y1>
-		<Y2> 0.59 </Y2>
-		<Z1> -0.2875 </Z1>
-		<Z2> 0.2875 </Z2>
-		<x1> -0.3675 </x1>  <!-- computational domain -->
-		<x2> 0.3675 </x2>   <!-- defined by opposing corners -->
-		<y1> -0.06 </y1>
-		<y2> 0.59 </y2>
-		<z1> -0.2875 </z1>
-		<z2> 0.2875 </z2>
-		<Nx> 130 </Nx>      <!-- computational grid resolution -->
-		<Ny> 130 </Ny>
-		<Nz> 130 </Nz>
-	</domain_parameters>
+  <solver description = "NSTempTurbSolver" > 
+    <advection type = "SemiLagrangian" field = "u,v,w"/>
+    <diffusion type = "Jacobi" field = "u,v,w">
+      <max_iter> 100 </max_iter>
+      <tol_res> 1e-07 </tol_res>
+      <w> 1 </w>
+    </diffusion>
+    <turbulence type = "ConstSmagorinsky">
+      <Cs> 0.2 </Cs>
+    </turbulence>
+    <source type = "ExplicitEuler" force_fct = "Buoyancy" dir = "y">
+    </source>
+    <pressure type = "VCycleMG" field = "p">
+      <n_level> 6 </n_level>
+      <n_cycle> 2 </n_cycle>
+      <max_cycle> 4 </max_cycle>
+      <tol_res> 1e-07 </tol_res>
+      <diffusion type = "Jacobi" field = "p">
+        <n_relax> 4 </n_relax>
+        <max_solve> 100 </max_solve>
+        <tol_res> 1e-07 </tol_res>
+        <w> 0.6666666667 </w>
+      </diffusion>
+    </pressure>
+    <temperature>
+      <advection type = "SemiLagrangian" field = "T"/>
+      <diffusion type = "Jacobi" field = "T">
+        <max_iter> 100 </max_iter>
+        <tol_res> 1e-07 </tol_res>
+        <w> 1 </w>
+      </diffusion>
+      <turbulence include = "Yes">
+        <Pr_T> 0.9 </Pr_T>
+      </turbulence>
+      <source type = "ExplicitEuler" temp_fct = "Zero" dissipation = "No"/>
+    </temperature>
+    <solution available = "No"/>
+  </solver>
+
+  <domain_parameters>
+    <X1> -0.3675 </X1>  <!-- physical domain -->
+    <X2> 0.3675 </X2>   <!-- defined by opposing corners -->
+    <Y1> -0.06 </Y1>
+    <Y2> 0.59 </Y2>
+    <Z1> -0.2875 </Z1>
+    <Z2> 0.2875 </Z2>
+    <x1> -0.3675 </x1>  <!-- computational domain -->
+    <x2> 0.3675 </x2>   <!-- defined by opposing corners -->
+    <y1> -0.06 </y1>
+    <y2> 0.59 </y2>
+    <z1> -0.2875 </z1>
+    <z2> 0.2875 </z2>
+    <Nx> 130 </Nx>      <!-- computational grid resolution -->
+    <Ny> 130 </Ny>
+    <Nz> 130 </Nz>
+  </domain_parameters>
 	
-	<boundaries>
-		<boundary field="u,v,w"
+  <boundaries>
+    <boundary field="u,v,w"
             patch="front,back,left,right,top,bottom"
             type="dirichlet"
             value="0.0" />
@@ -134,7 +130,7 @@ An example XML file for solving the Navier-Stokes and energy equation with an LE
             patch="front,back,left,right,top"
             type="dirichlet"
             value="423.17" />
-	</boundaries>
+  </boundaries>
 	
 	<initial_conditions usr_fct = "LayersT" dir="y">
 		<n_layers> 5 </n_layers>
